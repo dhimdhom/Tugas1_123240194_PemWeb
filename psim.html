@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>PSIM Yogyakarta</title>
+    <link rel="stylesheet" href="psim.css">
+</head>
+
+<body>
+
+    <header>PSIM Yogyakarta</header>
+    <nav>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('form')">Form Dukungan</a>
+        <a onclick="showPage('aksi')">Aksi</a>
+    </nav>
+
+    <div id="home" class="container active">
+        <img src="https://image.idntimes.com/post/20220516/cover-web-1536x1086-9e713fbde2557a768786b0f99479eedb.jpg?tr=w-1200,f-webp,q-75&width=1200&format=webp&quality=75"
+            alt="PSIM Suporter" width="30%" style="border-radius:10px; margin-top:1px;">
+        <h2>Laskar Mataram – PSIM Yogyakarta</h2>
+        <p>Berdiri sejak 5 September 1929, PSIM Yogyakarta adalah salah satu klub sepak bola tertua di Indonesia yang
+            bermarkas di Stadion Mandala Krida. Klub ini dikenal dengan julukan <b>Laskar Mataram</b>.</p>
+        <p>PSIM bukan sekadar klub, tetapi juga identitas dan kebanggaan masyarakat Yogyakarta. Dukungan suporter
+            yang militan, Brajamusti dan The Maident, menjadi kekuatan besar yang selalu menyertai perjalanan tim.</p>
+        <p style="font-style: italic; color: #0056a3;">“AKU YAKIN DENGAN KAMU”</p>
+
+    </div>
+
+    <div id="form" class="container">
+        <h2><b>Form Dukungan untuk PSIM</b></h2>
+        <form onsubmit="return submitForm()">
+            <label><b>Nama:</b></label><br>
+            <input type="text" id="nama" required><br><br>
+
+            <label><b>Alasan mendukung PSIM:</b></label><br>
+            <textarea id="alasan" rows="3" required></textarea><br><br>
+
+            <label><b>Sejak kapan mendukung PSIM:</b></label><br>
+            <select id="tahun">
+                <option value="2023-2025">2023-2025</option>
+                <option value="2020-2022">2020-2022</option>
+                <option value="2016-2019">2016-2019</option>
+                <option value="Sebelum 2015">Sebelum 2015</option>
+            </select><br><br>
+
+            <label><b>Pemain favorit:</b></label><br>
+            <input type="text" id="pemain"><br><br>
+
+            <label><b>Jenis dukungan:</b></label><br>
+            <input type="checkbox" value="Datang ke Stadion"> Datang ke Stadion<br>
+            <input type="checkbox" value="Beli Merchandise"> Beli Merchandise<br>
+            <input type="checkbox" value="Ikut Komunitas Suporter"> Ikut Komunitas Suporter<br>
+            <input type="checkbox" value="Dukung di Media Sosial"> Dukung di Media Sosial<br><br>
+
+            <label><b>Pesan untuk Tim & Suporter:</b></label><br>
+            <textarea id="pesan" rows="3"></textarea><br><br>
+
+            <button type="submit">Kirim Dukungan</button>
+        </form>
+    </div>
+
+    <div id="aksi" class="container">
+        <h2>Terima Kasih!</h2>
+        <p>Dukunganmu sangat berarti bagi PSIM Yogyakarta </p>
+        <p>“Laskar Mataram Selamanya!”</p>
+        <img src="https://cloud.jpnn.com/photo/jatim/news/normal/2022/09/17/suporter-psim-di-stadion-sultan-agung-bantul-foto-mo-psim-xx-tcys.jpg"
+            alt="Suporter PSIM" width="30%" style="border-radius:10px; margin-top:15px;">
+    </div>
+
+    <footer>Copyright © 2025 - Laskar Mataram</footer>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.container').forEach(div => {
+                div.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function submitForm() {
+            showPage('aksi');
+            return false;
+        }
+    </script>
+</body>
+
+</html>
